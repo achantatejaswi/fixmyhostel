@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixMyHostel — Team SheBuilds Prototype</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --line: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --urgent: #ef4444;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .sim-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-pill {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+    .btn-ok { background: var(--ok); color: #052e16; }
+    .btn-warn { background: var(--warn); color: #451a03; }
+
+    .submit-wrap { margin-top: 12px; }
+    .submit-btn { width: 100%; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .demo-phone-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .demo-phone-bar input {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .dept-select {
+      width: auto;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+    }
+
+    .ticket {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--line);
+      color: var(--text);
+    }
+
+    .tag.urgent { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .tag.overdue { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag.resolved { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 4px 0 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .link-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: #0f766e;
+      color: #f0fdfa;
+    }
+
+    .link-btn.mail {
+      background: #1d4ed8;
+      color: #eff6ff;
+    }
+
+    img.thumb {
+      max-width: 100%;
+      max-height: 120px;
+      border-radius: 8px;
+      margin-top: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .digest {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--warn);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>FixMyHostel</h1>
+        <div class="sub">Team SheBuilds · Timed 3-tier hostel issue escalation</div>
+      </div>
+      <div class="sim-bar">
+        <span class="day-pill" id="dayLabel">Day 0</span>
+        <button class="btn-ghost" type="button" id="plus1">+1 Day</button>
+        <button class="btn-warn" type="button" id="plus3">+3 Days (Demo Jump)</button>
+        <button class="btn-ghost" type="button" id="resetBtn">Reset Demo</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>1. Report Hostel Issue</h2>
+        <form id="issueForm">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="Food Safety">Food Safety</option>
+            <option value="Switches & Fans">Switches &amp; Fans</option>
+            <option value="Beds & Furniture">Beds &amp; Furniture</option>
+            <option value="Water & Hygiene">Water &amp; Hygiene</option>
+          </select>
+
+          <label for="scope">Scope (prevents false merging)</label>
+          <select id="scope">
+            <option value="room">Room-level (kept separate by room)</option>
+            <option value="shared">Shared area (merges duplicates on same floor)</option>
+          </select>
+
+          <label for="block">Block &amp; Floor</label>
+          <input id="block" placeholder="e.g., Block A - Floor 2" required />
+
+          <label for="spot">Room Number or Shared Spot</label>
+          <input id="spot" placeholder="e.g., Room 204 or Mess Hall" required />
+
+          <label for="severity">Priority Tier</label>
+          <select id="severity">
+            <option value="Safety">Safety (immediate alert)</option>
+            <option value="Essential">Essential Utility (3-day timer)</option>
+            <option value="Routine">Routine (3-day timer)</option>
+          </select>
+
+          <label for="note">Short Issue Description</label>
+          <textarea id="note" placeholder="Describe what needs fixing..." required></textarea>
+
+          <label for="photo">Photo (optional — only when proof helps)</label>
+          <input id="photo" type="file" accept="image/*" />
+
+          <div class="submit-wrap">
+            <button class="btn-primary submit-btn" type="submit">Submit Ticket</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>2. Live Tickets &amp; 3-Tier Escalation</h2>
+        <div class="demo-phone-bar">
+          <input
+            id="demoPhoneInput"
+            type="tel"
+            placeholder="Optional demo WhatsApp (e.g. 91XXXXXXXXXX) — blank opens contact picker"
+          />
+          <button class="btn-ghost" type="button" id="savePhoneBtn">Save</button>
+          <button class="btn-ghost" type="button" id="clearPhoneBtn">Clear</button>
+        </div>
+        <div id="ticketList"></div>
+        <div id="digestBox" class="digest" style="display:none;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const DEMO_PHONE_KEY = "fixmyhostel_demo_phone";
+    const STORAGE_KEY = "fixmyhostel_shebuilds_v1";
+
+    const CONTACTS = {
+      warden: { role: "Block Warden", email: "warden@example.com" },
+      chief: { role: "Chief Warden", email: "chiefwarden@example.com" },
+      principal: { role: "Principal", email: "principal@example.com" }
+    };
+
+    const DEPARTMENTS = [
+      "Food Safety",
+      "Switches & Fans",
+      "Beds & Furniture",
+      "Water & Hygiene"
+    ];
+
+    const SEVERITY_RANK = { Safety: 0, Essential: 1, Routine: 2 };
+
+    const seedData = () => ({
+      currentDay: 0,
+      tickets: [
+        {
+          id: "FMH-101",
+          category: "Switches & Fans",
+          scope: "room",
+          block: "Block A - Floor 2",
+          spot: "Room 204",
+          severity: "Safety",
+          note: "Switchboard near study desk sparks when fan regulator turns.",
+          createdDay: 0,
+          status: "Open",
+          reports: 1,
+          photo: "",
+          history: []
+        },
+        {
+          id: "FMH-102",
+          category: "Food Safety",
+          scope: "shared",
+          block: "Main Mess",
+          spot: "Serving Counter",
+          severity: "Essential",
+          note: "Drinking water filter tray overflowing near lunch plates.",
+          createdDay: 0,
+          status: "Open",
+          reports: 3,
+          photo: "",
+          history: []
+        }
+      ]
+    });
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || seedData();
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getDemoPhone() {
+      return (localStorage.getItem(DEMO_PHONE_KEY) || "").replace(/\D/g, "");
+    }
+
+    function getEscalation(ticket) {
+      const age = state.currentDay - ticket.createdDay;
+      if (ticket.status === "Closed") {
+        return { level: "Closed (Student Confirmed)", age, to: null, cc: "" };
+      }
+      if (age >= 7) {
+        return {
+          level: "Tier 3 · Principal Daily Digest",
+          age,
+          to: CONTACTS.principal,
+          cc: `${CONTACTS.warden.email},${CONTACTS.chief.email}`
+        };
+      }
+      if (age >= 5) {
+        return {
+          level: "Tier 2 · Chief Warden",
+          age,
+          to: CONTACTS.chief,
+          cc: CONTACTS.warden.email
+        };
+      }
+      if (age >= 3 || ticket.severity === "Safety") {
+        return {
+          level: "Tier 1 · Block Warden Alert",
+          age,
+          to: CONTACTS.warden,
+          cc: ""
+        };
+      }
+      return { level: `Within 72h Window (${3 - age}d left)`, age, to: null, cc: "" };
+    }
+
+    function buildLinks(ticket, esc) {
+      if (!esc.to) return "";
+      const summary = `[${ticket.id}] ${ticket.category} | ${ticket.block} (${ticket.spot}) | Pending ${esc.age} day(s) | Reports: ${ticket.reports} | ${ticket.note}`;
+      const encoded = encodeURIComponent(summary);
+      const mailto = `mailto:${esc.to.email}?cc=${encodeURIComponent(esc.cc)}&subject=${encodeURIComponent("FixMyHostel Escalation: " + ticket.id)}&body=${encoded}`;
+      const demoPhone = getDemoPhone();
+      const waBase = "https:/" + "/wa.me/";
+      const wa = demoPhone
+        ? `${waBase}${demoPhone}?text=${encoded}`
+        : `${waBase}?text=${encoded}`;
+      return `
+        <a class="link-btn mail" href="${mailto}">Email ${esc.to.role}</a>
+        <a class="link-btn" target="_blank" rel="noopener" href="${wa}">WhatsApp ${esc.to.role}</a>
+      `;
+    }
+
+    function render() {
+      document.getElementById("dayLabel").textContent = `Day ${state.currentDay}`;
+      const list = document.getElementById("ticketList");
+      const sorted = [...state.tickets].sort((a, b) => {
+        if (a.status === "Closed" && b.status !== "Closed") return 1;
+        if (b.status === "Closed" && a.status !== "Closed") return -1;
+        if (SEVERITY_RANK[a.severity] !== SEVERITY_RANK[b.severity]) {
+          return SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity];
+        }
+        return b.reports - a.reports;
+      });
+
+      list.innerHTML = sorted.map((t) => {
+        const esc = getEscalation(t);
+        const badgeClass = t.status === "Closed"
+          ? "resolved"
+          : t.severity === "Safety"
+            ? "urgent"
+            : esc.to ? "overdue" : "";
+        const transferTrail = (t.history && t.history.length > 0)
+          ? `<div class="meta">Transfers: ${t.history.join(" | ")}</div>`
+          : "";
+        return `
+          <div class="ticket">
+            <div class="row">
+              <strong>${t.id} · ${t.category}</strong>
+              <span class="tag ${badgeClass}">${t.severity}</span>
+              <span class="tag">${t.status}</span>
+              <span class="tag">Reports: ${t.reports}</span>
+            </div>
+            <div class="meta">${t.block} · ${t.spot} (${t.scope}) · ${esc.level}</div>
+            <div>${t.note}</div>
+            ${transferTrail}
+            ${t.photo ? `<img class="thumb" src="${t.photo}" alt="Attached proof" />` : ""}
+            <div class="actions">
+              ${buildLinks(t, esc)}
+              <select class="dept-select" aria-label="Transfer department" onchange="transferDept('${t.id}', this.value)">
+                ${DEPARTMENTS.map(
+                  (d) => `<option value="${d}" ${d === t.category ? "selected" : ""}>${d}</option>`
+                ).join("")}
+              </select>
+              ${t.status === "Open" ? `<button class="btn-ghost" type="button" onclick="setStatus('${t.id}', 'Marked Fixed')">Staff: Mark Fixed</button>` : ""}
+              ${t.status === "Marked Fixed" ? `<button class="btn-ok" type="button" onclick="setStatus('${t.id}', 'Closed')">Student: Confirm Fixed</button><button class="btn-warn" type="button" onclick="setStatus('${t.id}', 'Open')">Still Broken</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const day7 = state.tickets.filter((t) => t.status !== "Closed" && (state.currentDay - t.createdDay) >= 7);
+      const digestBox = document.getElementById("digestBox");
+      if (day7.length > 0) {
+        digestBox.style.display = "block";
+        digestBox.textContent =
+          `Principal Daily Digest (CC: Block Warden, Chief Warden)\n` +
+          day7.map((t) => `- ${t.id}: ${t.category} at ${t.block}, ${t.spot} (${state.currentDay - t.createdDay} days pending)`).join("\n");
+      } else {
+        digestBox.style.display = "none";
+      }
+    }
+
+    window.setStatus = function (id, nextStatus) {
+      const target = state.tickets.find((t) => t.id === id);
+      if (target) {
+        target.status = nextStatus;
+        save();
+        render();
+      }
+    };
+
+    window.transferDept = function (id, nextDept) {
+      const target = state.tickets.find((t) => t.id === id);
+      if (target && target.category !== nextDept) {
+        target.history = target.history || [];
+        target.history.push(`${target.category} -> ${nextDept} (Day ${state.currentDay})`);
+        target.category = nextDept;
+        save();
+        render();
+      }
+    };
+
+    document.getElementById("issueForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const category = document.getElementById("category").value;
+      const scope = document.getElementById("scope").value;
+      const block = document.getElementById("block").value.trim();
+      const spot = document.getElementById("spot").value.trim();
+      const severity = document.getElementById("severity").value;
+      const note = document.getElementById("note").value.trim();
+      const file = document.getElementById("photo").files[0];
+
+      const commit = (photoData) => {
+        if (scope === "shared") {
+          const dup = state.tickets.find(
+            (t) => t.status !== "Closed" && t.scope === "shared" &&
+              t.category === category && t.block.toLowerCase() === block.toLowerCase()
+          );
+          if (dup) {
+            dup.reports += 1;
+            if (photoData && !dup.photo) dup.photo = photoData;
+            save();
+            render();
+            e.target.reset();
+            return;
+          }
+        }
+        state.tickets.push({
+          id: `FMH-${101 + state.tickets.length}`,
+          category,
+          scope,
+          block,
+          spot,
+          severity,
+          note,
+          createdDay: state.currentDay,
+          status: "Open",
+          reports: 1,
+          photo: photoData,
+          history: []
+        });
+        save();
+        render();
+        e.target.reset();
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => commit(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        commit("");
+      }
+    });
+
+    const phoneInput = document.getElementById("demoPhoneInput");
+    phoneInput.value = getDemoPhone();
+
+    document.getElementById("savePhoneBtn").onclick = () => {
+      const digits = phoneInput.value.replace(/\D/g, "");
+      if (digits) {
+        localStorage.setItem(DEMO_PHONE_KEY, digits);
+        phoneInput.value = digits;
+      } else {
+        localStorage.removeItem(DEMO_PHONE_KEY);
+      }
+      render();
+    };
+
+    document.getElementById("clearPhoneBtn").onclick = () => {
+      localStorage.removeItem(DEMO_PHONE_KEY);
+      phoneInput.value = "";
+      render();
+    };
+
+    document.getElementById("plus1").onclick = () => { state.currentDay += 1; save(); render(); };
+    document.getElementById("plus3").onclick = () => { state.currentDay += 3; save(); render(); };
+    document.getElementById("resetBtn").onclick = () => { state = seedData(); save(); render(); };
+
+    render();
+  </script>
+</body>
+</html>
